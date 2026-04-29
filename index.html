@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Registered Students</h2>
+        <a href="/add" class="btn btn-success">Add New Student</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Reg ID</th>
+                    <th>Name</th>
+                    <th>DOB</th>
+                    <th>Email</th>
+                    <th>Gender</th>
+                    <th>Contact</th>
+                    <th>Emergency</th>
+                    <th>Blood</th>
+                    <th>Sport</th>
+                    <th>Level</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for emp in client %}
+                <tr>
+                    <td>{{ emp.reg_id }}</td>
+                    <td>{{ emp.name }}</td>
+                    <td>{{ emp.dob }}</td>
+                    <td>{{ emp.email }}</td>
+                    <td>{{ emp.gender|capitalize }}</td>
+                    <td>{{ emp.contact }}</td>
+                    <td>{{ emp.emgy_contact }}</td>
+                    <td>{{ emp.blood_group }}</td>
+                    <td>{{ emp.sport|capitalize }}</td>
+                    <td>{{ emp.level|capitalize }}</td>
+                    <td>
+                        <div class="btn-group btn-group-sm">
+                            <a href="/edit/{{ emp.reg_id }}" class="btn btn-warning">Edit</a>
+                            <a href="/delete/{{ emp.reg_id }}" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this record?');">Delete</a>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="11" class="text-center">No records found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

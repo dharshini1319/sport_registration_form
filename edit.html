@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+    <h3>Edit Student Registration</h3>
+    <form method="post" action="/update/{{ emp.reg_id }}" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" name="name" class="form-control" value="{{ emp.name }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">DOB</label>
+            <input type="date" name="dob" class="form-control" value="{{ emp.dob }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" value="{{ emp.email }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Gender</label><br>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="gender" value="male" {% if emp.gender == 'male' %}checked{% endif %} required>
+                <label class="form-check-label">Male</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="gender" value="female" {% if emp.gender == 'female' %}checked{% endif %}>
+                <label class="form-check-label">Female</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="gender" value="transgender" {% if emp.gender == 'transgender' %}checked{% endif %}>
+                <label class="form-check-label">Transgender</label>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Contact</label>
+            <input type="text" name="contact" class="form-control" value="{{ emp.contact }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Emergency Contact</label>
+            <input type="text" name="emgy_contact" class="form-control" value="{{ emp.emgy_contact }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Blood Group</label>
+            <select name="blood_group" class="form-select" required>
+                <option value="A+" {% if emp.blood_group == 'A+' %}selected{% endif %}>A+</option>
+                <option value="A-" {% if emp.blood_group == 'A-' %}selected{% endif %}>A-</option>
+                <option value="B+ %" {% if emp.blood_group == 'B+' %}selected{% endif %}>B+</option>
+                <option value="B-" {% if emp.blood_group == 'B-' %}selected{% endif %}>B-</option>
+                <option value="O+" {% if emp.blood_group == 'O+' %}selected{% endif %}>O+</option>
+                <option value="O-" {% if emp.blood_group == 'O-' %}selected{% endif %}>O-</option>
+                <option value="AB+" {% if emp.blood_group == 'AB+' %}selected{% endif %}>AB+</option>
+                <option value="AB-" {% if emp.blood_group == 'AB-' %}selected{% endif %}>AB-</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Sport</label>
+            <select name="sport" class="form-select" required>
+                <option value="cricket" {% if emp.sport == 'cricket' %}selected{% endif %}>Cricket</option>
+                <option value="football" {% if emp.sport == 'football' %}selected{% endif %}>Football</option>
+                <option value="volleyball" {% if emp.sport == 'volleyball' %}selected{% endif %}>Volleyball</option>
+                <option value="ringball" {% if emp.sport == 'ringball' %}selected{% endif %}>Ringball</option>
+                <option value="badminton" {% if emp.sport == 'badminton' %}selected{% endif %}>Badminton</option>
+                <option value="kabadi" {% if emp.sport == 'kabadi' %}selected{% endif %}>Kabadi</option>
+                <option value="chess" {% if emp.sport == 'chess' %}selected{% endif %}>Chess</option>
+                <option value="carrom" {% if emp.sport == 'carrom' %}selected{% endif %}>Carrom</option>
+                <option value="baseball" {% if emp.sport == 'baseball' %}selected{% endif %}>Baseball</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Level</label><br>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="level" value="beginner" {% if emp.level == 'beginner' %}checked{% endif %} required>
+                <label class="form-check-label">Beginner</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="level" value="intermediate" {% if emp.level == 'intermediate' %}checked{% endif %}>
+                <label class="form-check-label">Intermediate</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="level" value="advanced" {% if emp.level == 'advanced' %}checked{% endif %}>
+                <label class="form-check-label">Advanced</label>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Attachment (Upload new to replace)</label>
+            <input type="file" name="attachment" class="form-control">
+        </div>
+
+        <div class="mt-4">
+            <button class="btn btn-primary">Update Changes</button>
+            <a href="/" class="btn btn-secondary ms-2">Cancel</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

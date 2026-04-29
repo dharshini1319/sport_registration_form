@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+    <form method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" name="name" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">DOB</label>
+            <input type="date" name="dob" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Gender</label><br>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="gender" value="male" required>
+                <label class="form-check-label">Male</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="gender" value="female">
+                <label class="form-check-label">Female</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="gender" value="transgender">
+                <label class="form-check-label">Transgender</label>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Contact</label>
+            <input type="text" name="contact" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Emergency Contact</label>
+            <input type="text" name="emgy_contact" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Blood Group</label>
+            <select name="blood_group" class="form-select" required>
+                <option value="">--Select--</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Sport</label>
+            <select name="sport" class="form-select" required>
+                <option value="">--Select--</option>
+                <option value="cricket">Cricket</option>
+                <option value="football">Football</option>
+                <option value="volleyball">Volleyball</option>
+                <option value="ringball">Ringball</option>
+                <option value="badminton">Badminton</option>
+                <option value="kabadi">Kabadi</option>
+                <option value="chess">Chess</option>
+                <option value="carrom">Carrom</option>
+                <option value="baseball">Baseball</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Level</label><br>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="level" value="beginner" required>
+                <label class="form-check-label">Beginner</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="level" value="intermediate">
+                <label class="form-check-label">Intermediate</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="level" value="advanced">
+                <label class="form-check-label">Advanced</label>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Attachment</label>
+            <input type="file" name="attachment" class="form-control"> 
+        </div>
+
+        <div class="mt-4">
+            <button class="btn btn-success">Register</button>
+            <a href="/" class="btn btn-secondary ms-2">Back to List</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
